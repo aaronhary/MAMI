@@ -1,0 +1,46 @@
+# Secrets
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Reference clones (read-only)
+refs/
+
+# Generated build output (UI screenshots, scratch renders, camera captures: never commit those)
+build/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Frontend: dependencies and the build (rebuild with: cd frontend && npm ci && npm run build)
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Recordings and datasets belong in the data dir (~/mami-lab), never in the repo
+*.mp4
+*.mov
+!assets/img/demo.mp4
+*.parquet
+sessions/
+datasets/
+
+# CAD files: they live in Onshape (link in README.md), tools/onshape_export.py puts them here
+assets/cad/
+assets/parts/
+
+# Tests stay on the developer's machine
+tests/
+tools/ui_check.py
+
+# This computer's own setup and calibration, written by the app
+config/*
+!config/rig.yaml
+!config/cad_map.yaml
+!config/cad_tags.yaml

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mami-lab"
+version = "0.1.0"
+description = "MAMI Lab: control SO-101 arms and collect robotless demonstrations with MAMI handheld grippers"
+readme = "README.md"
+requires-python = ">=3.12"  # lerobot 0.7.1
+license = "Apache-2.0"
+dependencies = [
+  "lerobot[feetech,placo-dep,dataset]==0.7.1",  # dataset: LeRobot v3 export (pins av<16, datasets, torchcodec)
+  "numpy",
+  "numba",  # the 6-axis IK compiled (robots/kinematics6_jit.py); without it the slower reference runs
+  "scipy",
+  "opencv-python-headless",
+  "pupil-apriltags",
+  "pyyaml",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pyserial",
+  "pandas",
+  "huggingface_hub",
+  "pyobjc-framework-AVFoundation; sys_platform == 'darwin'",
+]
+
+[project.optional-dependencies]
+# Offline tools (tools/cad_import.py etc.), not needed by the bridge.
+tools = ["build123d>=0.14", "trimesh", "fast-simplification", "matplotlib", "rtree", "manifold3d"]
+dev = ["pytest", "ruff", "httpx"]
+
+[project.scripts]
+mami-lab = "mami_lab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mami_lab*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+# `ruff format` owns line length; the long lines left are string literals (report text, help strings)
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

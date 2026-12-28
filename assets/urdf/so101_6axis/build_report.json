@@ -1,0 +1,100 @@
+{
+ "source": {
+  "document": "8a256a88b3193e116b343ff9",
+  "microversion": "532eac32eaacd95642920278",
+  "assembly": {
+   "element": "fef267a1cb0bf5ae031576a3",
+   "name": "7DOF-SO101"
+  }
+ },
+ "registration_mm": {
+  "Upper_arm_SO101 -> upper_arm_link/upper_arm_so101_v1.stl": {
+   "rms": 0.469,
+   "median": 0.391
+  },
+  "Motor_holder_SO101_Wrist -> lower_arm_link/motor_holder_so101_wrist_v1.stl": {
+   "rms": 0.283,
+   "median": 0.236
+  },
+  "Wrist_Roll_Pitch -> wrist_link/wrist_roll_pitch_so101_v2.stl": {
+   "rms": 0.382,
+   "median": 0.315
+  },
+  "Rotation_Pitch_SO101 -> shoulder_link/rotation_pitch_so101_v1.stl": {
+   "rms": 0.378,
+   "median": 0.315
+  }
+ },
+ "distal_correction": {
+  "move_mm": 1.525,
+  "turn_deg": 0.0239,
+  "parts": 14
+ },
+ "elbow_roll_sign": {
+  "rule": "URDF axis = into the horn",
+  "from": {
+   "shoulder_pan": -1,
+   "wrist_flex": -1,
+   "wrist_roll": -1
+  }
+ },
+ "cad_pose_deg": {
+  "elbow_flex": 59.79,
+  "elbow_roll": -95.608,
+  "wrist_flex": 56.185
+ },
+ "forearm_vs_stock_mm": [
+  0.537,
+  -0.224,
+  -0.703
+ ],
+ "checks": {
+  "elbow_flex: 5-axis URDF vs CAD mate": {
+   "axis_angle_deg": 0.024,
+   "gap_at_joint_mm": 1.518
+  },
+  "wrist_flex: 5-axis URDF (wrist registration) vs CAD mate": {
+   "axis_angle_deg": 0.017,
+   "gap_at_joint_mm": 0.002
+  },
+  "wrist_roll: 5-axis URDF (wrist registration) vs CAD mate": {
+   "axis_angle_deg": 0.008,
+   "gap_at_joint_mm": 3.951
+  },
+  "shoulder_pan: 5-axis URDF (shoulder registration) vs CAD mate": {
+   "axis_angle_deg": 0.017,
+   "gap_at_joint_mm": 0.201
+  },
+  "wrist_flex: holder registration vs CAD mate": {
+   "axis_angle_deg": 0.022,
+   "gap_at_joint_mm": 0.021
+  },
+  "holder frame vs elbow frame at zero: leftover rotation (deg)": 0.0221,
+  "wrist_link: chain vs wrist registration": {
+   "position_mm": 0.375,
+   "rotation_deg": 0.017
+  }
+ },
+ "urdf_vs_cad": {
+  "elbow_link": {
+   "position_mm": 0.0,
+   "rotation_deg": 0.0
+  },
+  "forearm_link": {
+   "position_mm": 0.0,
+   "rotation_deg": 0.0
+  },
+  "wrist_link": {
+   "position_mm": 0.375,
+   "rotation_deg": 0.017
+  }
+ },
+ "geometry_mm": {
+  "roll_axis_to_elbow_axis": 0.0,
+  "wrist_flex_axis_to_wrist_roll_axis": 0.0,
+  "roll_axis_to_wrist_centre": 5.001,
+  "elbow_axis_to_wrist_centre_along_roll": -134.362,
+  "roll_vs_elbow_axis_deg": 0.0,
+  "roll_vs_wrist_flex_deg": 0.0
+ }
+}

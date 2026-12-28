@@ -1,0 +1,33 @@
+/* The phone: its camera's picture from edge to edge, everything else on top of it. */
+.phonecam { position: fixed; inset: 0; background: #000; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.phonecam video, .phonecam .overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.phonecam .overlay { pointer-events: none; }
+.phonecam .overlay polygon { fill: none; stroke: var(--orange); stroke-linejoin: round; }
+.phonecam .overlay text {
+  fill: var(--cream); stroke: rgba(8, 8, 12, 0.85); paint-order: stroke; stroke-linejoin: round;
+  font-family: var(--font-display); text-transform: uppercase; text-anchor: middle; dominant-baseline: central;
+}
+.phonecam .top {
+  position: absolute; top: calc(10px + var(--safe-t)); left: calc(12px + var(--safe-l)); right: calc(12px + var(--safe-r));
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none;
+}
+.phonecam .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.phonecam .chips:last-child { justify-content: flex-end; }
+.phonecam .chip {
+  display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 1px 9px 0; white-space: nowrap;
+  background: rgba(8, 8, 12, 0.72); color: var(--cream); font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.phonecam .chip.bad { background: var(--halt); color: var(--ink); }
+.phonecam .chip small { font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0; text-transform: none; color: var(--text-dim); }
+.phonecam .recdot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); animation: blink 1s steps(1) infinite; }
+.phonecam .bottom {
+  position: absolute; left: calc(12px + var(--safe-l)); right: calc(12px + var(--safe-r)); bottom: calc(14px + var(--safe-b));
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.phonecam .why { padding: 4px 9px; background: rgba(8, 8, 12, 0.72); font-size: 0.8rem; color: var(--cream); }
+.phonecam .lenses { background: rgba(8, 8, 12, 0.72); }
+.phonecam .lenses .hbtn { min-height: 44px; padding: 2px 15px 0; font-size: 0.86rem; }
+.phonecam .plate p { margin: 0; font-size: 1rem; line-height: 1.45; }
+.phonecam .plate .comic { display: block; width: 100%; text-align: center; text-decoration: none; }
+.phonecam .plate .comic.wait { opacity: 0.5; pointer-events: none; }
+.phonecam .center, .phonecam.message .plate { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, calc(100% - 48px)); padding: 26px 18px 22px; background: #0c0c11; flex-direction: column; align-items: stretch; gap: 18px; }

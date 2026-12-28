@@ -1,0 +1,39 @@
+# Part roles in the CAD sources (assets/cad/*.step).
+# tools/cad_import.py refuses to build without this file and never guesses roles.
+
+mami:
+  source: mami_parts.step          # Onshape part studio "MAMI-parts"; its origin is the MAMI body frame M
+  mechanism:
+    type: symmetric_rack_and_pinion  # one rack drives the pinion, which drives the other clamp
+    pinion: gear                     # 0.8 module, 18 teeth
+    pinion_pitch_radius_m: 0.0072
+    slide_axis_from: rod             # cylinder axis of the rod
+    mid_plane_from: frame            # jaws meet at the frame's mid-plane
+  jaws:
+    left:                            # +x side
+      clamp: clamp-left
+      tag_plate: april-tag-left
+      tag_inlay: AprilTag 0 black
+      also_moves: [linear-gear]      # the rack is fixed to this clamp
+    right:                           # -x side
+      clamp: clamp-right
+      tag_plate: april-tag-right
+      tag_inlay: AprilTag 7 black
+      also_moves: []
+  body: [frame, handle, camera-mount, cube-mount, rod, bearing]
+  wrist_camera_mount: camera-mount   # the camera itself is not modelled in MAMI-parts
+  back_cube:
+    skeleton: Body1
+    mount: cube-mount
+  ignore: [servo]                    # hidden helper body
+
+cube:
+  skeleton: {source: cube_skeleton.step, part: Body1}
+  tile: {source: cube_tile.step, part: MADOS-20C}
+  edge_m: 0.044                      # the tiles' outer faces form a 44 mm cube (Aaron, 2026-12-14)
+  example_tag:                       # one printed tile, as delivered in assets/cad/
+    family: tag36h11
+    id: 10
+    black_stl: tag36h11_00010/tag36h11_00010_black.stl
+    white_stl: tag36h11_00010/tag36h11_00010_white.stl
+    stl_units: mm
